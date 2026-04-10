@@ -3,6 +3,7 @@ import { FileText, Activity, Search, AlertTriangle, ChevronRight, Stethoscope, H
 import { Mistral } from '@mistralai/mistralai';
 import * as pdfjsLib from 'pdfjs-dist';
 import Tesseract from 'tesseract.js';
+import reportAnalysisLogo from '../assets/report-analysis-logo.svg';
 import './ReportAnalyzer.css';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
@@ -207,7 +208,15 @@ ${reportText}
 
   return (
     <div className="analyzer-page" style={{padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto'}}>
-      <h2 className="page-title text-center" style={{marginBottom: '2rem'}}>Medical Report Analyzer</h2>
+      <div className="feature-header-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', padding: '1.5rem', backgroundColor: 'var(--card-bg, #fff)', borderRadius: '12px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+        <div style={{ padding: '0.75rem', backgroundColor: 'var(--success-color, #10b981)', borderRadius: '50%', display: 'flex' }}>
+          <img src={reportAnalysisLogo} alt="Report Analysis Icon" style={{ width: '32px', height: '32px', filter: 'invert(1)' }} />
+        </div>
+        <div>
+          <h2 className="page-title" style={{ margin: '0 0 0.25rem 0', textAlign: 'left' }}>Medical Report Analyzer</h2>
+          <p style={{ margin: 0, color: 'var(--text-muted)' }}>Upload medical reports for simplified insights.</p>
+        </div>
+      </div>
       
       <div className="upload-card card" style={{padding: '2rem', marginBottom: '2rem'}}>
         <div className="card-header border-bottom pb-4 mb-4 flex items-center" style={{display: 'flex', gap: '0.75rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-color)', marginBottom: '1.5rem'}}>
@@ -270,11 +279,11 @@ ${reportText}
       </div>
 
       {results && results.isHighRisk && (
-        <div className="emergency-alert-panel pulse-anim" style={{display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem', backgroundColor: 'rgba(220,53,69,0.1)', border: '2px solid var(--danger-color)', borderRadius: '12px', color: 'var(--danger-color)', marginBottom: '2rem'}}>
-          <AlertTriangle size={36} />
+        <div className="emergency-alert-panel pulse-anim" style={{display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.5rem', backgroundColor: 'rgba(253,126,20,0.1)', border: '2px solid var(--warning-color)', borderRadius: '12px', color: 'var(--text-dark)', marginBottom: '2rem'}}>
+          <AlertTriangle size={36} color="var(--warning-color)"/>
           <div className="alert-content">
-            <h4 style={{margin: '0 0 0.5rem 0', fontWeight: 'bold'}}>HIGH RISK ALERT</h4>
-            <p style={{margin: 0}}>Critical anomalies detected in the report. Please contact your doctor or visit the nearest hospital.</p>
+            <h4 style={{margin: '0 0 0.5rem 0', fontWeight: 'bold', color: 'var(--warning-color)'}}>Immediate Evaluation Recommended</h4>
+            <p style={{margin: 0}}>Your report indicates values that require prompt attention. We advise contacting your healthcare provider or visiting a medical facility.</p>
           </div>
         </div>
       )}
@@ -312,10 +321,16 @@ ${reportText}
           </div>
           
           <div className="card result-card" style={{padding: '1.5rem', backgroundColor: 'var(--card-bg)', borderRadius: '12px', boxShadow: 'var(--card-shadow)'}}>
-            <h4 className="result-label" style={{fontSize: '0.9rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '0.75rem'}}>Assessed Risk Level</h4>
+            <h4 className="result-label" style={{fontSize: '0.9rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '0.75rem'}}>Clinical Priority</h4>
             <div className="result-value">
               <span className={`badge ${results.badgeClass} pulse-anim-if-high`} style={{display: 'inline-block', padding: '0.5rem 1rem', borderRadius: '50px', fontSize: '1rem', fontWeight: 'bold', backgroundColor: results.riskLevel.toLowerCase() === 'emergency' || results.riskLevel.toLowerCase() === 'high' ? 'var(--danger-color)' : results.riskLevel.toLowerCase() === 'medium' ? 'var(--warning-color)' : 'var(--success-color)', color: 'white'}}>
-                {results.riskLevel} Risk
+                {(() => {
+                  const r = results.riskLevel ? results.riskLevel.toLowerCase() : '';
+                  if (r === 'emergency') return 'Immediate Evaluation Needed';
+                  if (r === 'high') return 'Prompt Assessment Recommended';
+                  if (r === 'medium') return 'Routine Consultation Suggested';
+                  return 'Self-Care / Observation';
+                })()}
               </span>
             </div>
           </div>

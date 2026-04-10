@@ -3,6 +3,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import EmergencySOSButton from './components/EmergencySOSButton';
 import UserSetup from './pages/UserSetup';
+import Home from './pages/Home';
 import SymptomChecker from './pages/SymptomChecker';
 import NearbyDoctors from './pages/NearbyDoctors';
 import ReportAnalyzer from './pages/ReportAnalyzer';
@@ -19,6 +20,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Navigate to="/setup" />} />
             <Route path="/setup" element={<UserSetup />} />
+            <Route path="/home" element={<Home />} />
             <Route path="/symptoms" element={<SymptomChecker />} />
             <Route path="/reports" element={<ReportAnalyzer />} />
             <Route path="/doctors" element={<NearbyDoctors />} />

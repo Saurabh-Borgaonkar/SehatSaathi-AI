@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { History, Download, Activity, FileText, Calendar } from 'lucide-react';
+import { History, Download, Activity, FileText, Calendar, Clock } from 'lucide-react';
 import jsPDF from 'jspdf';
 import './HealthHistory.css';
 
@@ -170,8 +170,16 @@ const HealthHistory = () => {
 
   return (
     <div className="history-page">
-      <div className="history-header-wrapper">
-        <h2 className="page-title" style={{marginBottom: 0}}>Health History</h2>
+      <div className="feature-header-card history-header-wrapper" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem', padding: '1.5rem', backgroundColor: 'var(--card-bg, #fff)', borderRadius: '12px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div style={{ padding: '0.75rem', backgroundColor: 'var(--purple-color, #6f42c1)', borderRadius: '50%', display: 'flex' }}>
+            <Clock size={32} color="white" />
+          </div>
+          <div>
+            <h2 className="page-title" style={{ margin: '0 0 0.25rem 0' }}>Health History</h2>
+            <p style={{ margin: 0, color: 'var(--text-muted)' }}>Your medical timeline and past records.</p>
+          </div>
+        </div>
         <button className="btn btn-outline" onClick={handleExport}>
           <Download size={18} />
           Export Summary for Doctor

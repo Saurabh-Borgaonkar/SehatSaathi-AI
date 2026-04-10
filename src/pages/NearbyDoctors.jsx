@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MapPin, Star, Phone, Navigation, Loader2 } from 'lucide-react';
+import emergencySosLogo from '../assets/emergency-sos-logo.svg';
 import './NearbyDoctors.css';
 
 const NearbyDoctors = () => {
@@ -162,9 +163,17 @@ const NearbyDoctors = () => {
 
   return (
     <div className="doctors-page">
-      <h2 className="page-title">
-        {recommendedSpecialist !== 'Hospital' ? `${recommendedSpecialist}s Near You` : 'Nearby Hospitals'}
-      </h2>
+      <div className="feature-header-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', padding: '1.5rem', backgroundColor: 'var(--card-bg, #fff)', borderRadius: '12px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+        <div style={{ padding: '0.75rem', backgroundColor: 'var(--danger-color, #dc3545)', borderRadius: '50%', display: 'flex' }}>
+          <img src={emergencySosLogo} alt="Emergency SOS Icon" style={{ width: '32px', height: '32px', filter: 'invert(1)' }} />
+        </div>
+        <div>
+          <h2 className="page-title" style={{ margin: '0 0 0.25rem 0' }}>
+            {recommendedSpecialist !== 'Hospital' ? `${recommendedSpecialist}s Near You` : 'Emergency Facilities'}
+          </h2>
+          <p style={{ margin: 0, color: 'var(--text-muted)' }}>Immediate assistance and hospital routing.</p>
+        </div>
+      </div>
 
       {errorMsg && (
         <div style={{ color: 'var(--danger-color)', textAlign: 'center', marginBottom: '1rem' }}>

@@ -34,7 +34,7 @@ const UserSetup = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     localStorage.setItem('sehatSaathiUser', JSON.stringify(formData));
-    navigate('/symptoms');
+    navigate('/home');
   };
 
   return (

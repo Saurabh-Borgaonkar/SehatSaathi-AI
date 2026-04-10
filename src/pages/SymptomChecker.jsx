@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Activity, Mic, Search, AlertTriangle, ChevronRight, Stethoscope, HeartPulse } from 'lucide-react';
 import { Mistral } from '@mistralai/mistralai';
+import symptomCheckerLogo from '../assets/symptom-checker-logo.svg';
 import './SymptomChecker.css';
 
 const SymptomChecker = () => {
@@ -179,7 +180,15 @@ Return strictly this short JSON (no markdown/text):
 
   return (
     <div className="symptom-page">
-      <h2 className="page-title">Symptom Checker</h2>
+      <div className="feature-header-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem', padding: '1.5rem', backgroundColor: 'var(--card-bg, #fff)', borderRadius: '12px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
+        <div style={{ padding: '0.75rem', backgroundColor: 'var(--primary-color, #1e40af)', borderRadius: '50%', display: 'flex' }}>
+          <img src={symptomCheckerLogo} alt="Symptom Checker Icon" style={{ width: '32px', height: '32px', filter: 'invert(1)' }} />
+        </div>
+        <div>
+          <h2 className="page-title" style={{ margin: '0 0 0.25rem 0' }}>Symptom Checker</h2>
+          <p style={{ margin: 0, color: 'var(--text-muted)' }}>AI-powered diagnosis based on your symptoms.</p>
+        </div>
+      </div>
       
       <div className="symptom-input-card card">
         <div className="card-header">
@@ -216,11 +225,11 @@ Return strictly this short JSON (no markdown/text):
       </div>
 
       {results && results.isHighRisk && (
-        <div className="emergency-alert-panel pulse-anim">
-          <AlertTriangle size={32} />
+        <div className="emergency-alert-panel pulse-anim" style={{backgroundColor: 'rgba(253, 126, 20, 0.1)', border: '1px solid var(--warning-color)', color: 'var(--text-dark)'}}>
+          <AlertTriangle size={32} color="var(--warning-color)"/>
           <div className="alert-content">
-            <h4>HIGH RISK ALERT</h4>
-            <p>Visit nearest hospital immediately or call emergency services.</p>
+            <h4 style={{margin: '0 0 0.25rem 0', fontWeight: 'bold', color: 'var(--warning-color)'}}>Immediate Evaluation Recommended</h4>
+            <p style={{margin: 0}}>The provided symptoms suggest you should seek professional medical assessment promptly to ensure your well-being.</p>
           </div>
         </div>
       )}
@@ -236,10 +245,16 @@ Return strictly this short JSON (no markdown/text):
           </div>
           
           <div className="card result-card">
-            <h4 className="result-label">Risk Level</h4>
+            <h4 className="result-label">Clinical Priority</h4>
             <div className="result-value">
               <span className={`badge ${results.badgeClass} pulse-anim-if-high`}>
-                {results.riskLevel} Risk
+                {(() => {
+                  const r = results.riskLevel ? results.riskLevel.toLowerCase() : '';
+                  if (r === 'emergency') return 'Immediate Evaluation Needed';
+                  if (r === 'high') return 'Prompt Assessment Recommended';
+                  if (r === 'medium') return 'Routine Consultation Suggested';
+                  return 'Self-Care / Observation';
+                })()}
               </span>
             </div>
           </div>
